@@ -1,0 +1,33 @@
+train_LSTM_KNDB - Multi-step LSTM ทำนาย PM2.5 (P95) ภายในห้อง KNDB ล่วงหน้า 1 ชั่วโมง จากข้อมูลภายนอก
+====================================================================================
+คัดลอกจาก ../train_LSTM (ห้อง supat) ต่างกันแค่
+  - target = ห้อง KNDB  (data/indoor_kndb_pm25_5min_p95.csv)
+  - ผลลัพธ์ไปที่ results_kndb/P95/
+เทียบกับ ../train_RNN_KNDB ต่างกันแค่ nn.RNN <-> nn.LSTM (โค้ดส่วนอื่นเหมือนกันทุกบรรทัด)
+เหมือนกันทุกอย่าง: input ภายนอก, การเติมค่าว่าง, การแบ่ง Development/Test, PARAM_SPACE, N_TRIALS 50,
+                  TimeSeriesSplit 5 fold, early stopping, SEED, TEST_SEEDS 3, ตัวชี้วัด, เทรนบน GPU
+
+ไฟล์ในโฟลเดอร์ (ยกทั้งโฟลเดอร์ไปเครื่องอื่นได้เลย)
+  LSTM.py         โค้ดโมเดล (จูน + เทรน + ทดสอบ)
+  plot_test.py    วาดกราฟผล Test
+  data/final_data.csv                   input (ภายนอก) ราย 5 นาที  2025-05-01 00:05 .. 2026-06-01 00:00
+  data/indoor_kndb_pm25_5min_p95.csv    target (ภายใน) P95 ฝุ่นห้อง KNDB
+        สร้างจาก cleaned/ห้องKNDB ด้วย  python data_prep/build_indoor_supat.py kndb
+        ช่วง 5 นาทีที่มีข้อมูล < 60 วินาที หรือ P95 > 500 -> ค่าว่าง ; มีค่า 106,099 จาก 114,048 แถว
+
+การแบ่งข้อมูล
+  Development  2025-05-01 .. 2026-04-30
+  Test         2026-05-01 .. 2026-05-31
+
+ติดตั้งบนเครื่องที่จะเทรน (Windows + การ์ด NVIDIA) - เหมือน ../train_LSTM/README.txt
+  1) nvidia-smi  ดู "CUDA Version"
+  2) CUDA >= 13.0 : pip install torch==2.14.1 --index-url https://download.pytorch.org/whl/cu130
+     CUDA 12.6-12.x: pip install torch==2.14.1 --index-url https://download.pytorch.org/whl/cu126
+  3) pip install numpy pandas scikit-learn matplotlib
+  4) python -c "import torch; print(torch.cuda.is_available())"   ต้องได้ True
+
+วิธีรัน (เปิด terminal ในโฟลเดอร์นี้)
+  python LSTM.py           search + test
+  python plot_test.py      วาดกราฟผล Test
+  python plot_test.py "2026-05-01 12:00" "2026-05-02 12:00"   ซูมช่วงที่กำหนด
+กด Ctrl+C หยุดได้ รันคำสั่งเดิมอีกครั้งจะทำต่อจากที่ค้างไว้ (บรรทัดแรกของ log.txt บอกว่าใช้ cuda หรือ cpu)

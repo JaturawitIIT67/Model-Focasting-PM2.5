@@ -1,0 +1,18 @@
+# ข้อมูล (ไม่อัปโหลด เก็บไว้ในเครื่อง / OneDrive)
+merged_daily/
+data/
+*.pkl
+KNDB_Interpolate/indoor_kndb_pm25_5min_p95_interp.csv
+
+# ผลรายละเอียดของแต่ละ fold (ใหญ่)
+*.npz
+
+# ของเก่า
+RNN_Old/
+archive/
+
+# ไฟล์ระบบ / ส่วนตัว
+__pycache__/
+*.pyc
+.claude/
+2026-11-19-*.txt

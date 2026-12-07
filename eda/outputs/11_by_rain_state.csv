@@ -1,0 +1,4 @@
+rain_state,n,in_pm25_median,out_pm25_median,io_ratio_median
+No rain,77613,12.92,17.59,0.79
+Raining,2152,4.41,4.73,0.70
+≤3 h after rain,8637,5.42,7.96,0.71

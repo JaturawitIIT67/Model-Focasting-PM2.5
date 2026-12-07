@@ -1,0 +1,13 @@
+{
+  "trial": 35,
+  "validation_RMSE": 9.996965408325195,
+  "final_epochs": 7,
+  "params": {
+    "seq_len": 48,
+    "hidden_size": 32,
+    "num_layers": 4,
+    "learning_rate": 0.01,
+    "batch_size": 64,
+    "weight_decay": 0.001
+  }
+}

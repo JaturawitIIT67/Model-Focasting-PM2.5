@@ -1,0 +1,15 @@
+group,stat,n_windows,n_windows_gt_thr,pct_windows_gt_thr,n_days_any_window_gt_thr,n_days,median,P90_of_windows,max,pct_days_any_window_gt_thr
+listed indoor-event days,mean,1409,3,0.21,2,118,9.52,24.89,270.21,1.69
+listed indoor-event days,P50,1409,3,0.21,2,118,9.15,24.39,272.41,1.69
+listed indoor-event days,P75,1409,5,0.35,2,118,10.92,26.94,366.84,1.69
+listed indoor-event days,P90,1409,9,0.64,3,118,12.67,29.53,422.30,2.54
+listed indoor-event days,P95,1409,10,0.71,3,118,13.64,31.13,436.93,2.54
+listed indoor-event days,P99,1409,14,0.99,7,118,15.33,34.83,460.09,5.93
+listed indoor-event days,max,1409,21,1.49,9,118,15.89,36.19,465.70,7.63
+other days,mean,2675,1,0.04,1,225,8.73,24.13,56.19,0.44
+other days,P50,2675,1,0.04,1,225,8.14,23.67,56.79,0.44
+other days,P75,2675,6,0.22,2,225,10.30,26.50,59.67,0.89
+other days,P90,2675,16,0.60,6,225,12.08,29.37,94.86,2.67
+other days,P95,2675,21,0.79,8,225,13.34,31.27,180.87,3.56
+other days,P99,2675,34,1.27,14,225,15.05,34.98,239.46,6.22
+other days,max,2675,41,1.53,17,225,15.62,36.42,249.63,7.56
